@@ -1,0 +1,5 @@
+# Segredos: nunca enviar ao GitHub
+.env
+
+#Dependências Instaladas
+node_modules/
