@@ -1,0 +1,35 @@
+<!--
+    @description       : Componente LWC para exibição da saúde da conta,
+                         incluindo indicadores e resumo gerado por IA.
+    @author            : Leandro Augusto M. Rocha
+    @last modified on  : 22/12/2026
+    @last modified by  : Leandro Augusto M. Rocha
+
+    Modifications Log
+    Ver   Date         Author                       Modification
+    1.0   22/12/2026   Leandro Augusto M. Rocha     Criação do componente.
+-->
+
+<template>
+    <lightning-card title="Saúde da conta" icon-name="standard:account">
+        <div class="slds-p-horizontal_small">
+            <template if:true="{health.data}">
+                <p>Score: <strong>{health.data.score}</strong> - {health.data.status}</p>
+                <p>Oportunidades abertas: {health.data.openOpportunities}</p>
+                <p>Casos abertos: {health.data.openCases}</p>
+            </template>
+
+            <template if:true={hasError}>
+                <p class="slds-text-color_error">{errorMessage}</p>
+            </template>
+
+            <lightning-button class="slds-m-top_small" label="Gerar resumo com IA" variant="brand"
+            disabled={isLoadingAi} onclick={handleSummary}>
+            </lightning-button>
+
+            <template if:true={aiSummary}>
+                <p class="slds-m-top_small">{aiSummary}</p>
+            </template>
+        </div>
+        </lightning-card>
+</template>

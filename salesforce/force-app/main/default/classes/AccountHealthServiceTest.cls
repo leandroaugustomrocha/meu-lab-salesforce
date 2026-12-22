@@ -1,23 +1,21 @@
 /**
- * @description       : Classe responsável por gerenciar as regras
- *                      de negócio relacionadas às contas.
+ * @description       : Testes unitários para o serviço AccountHealthService.
+ *                      Valida o cálculo e gerenciamento da saúde das contas.
+ *                      Cobertura mínima obrigatória: 75% para deploy em produção.
  *
  * @author            : Leandro Augusto M. Rocha
- * @company           : Leandro Augusto Monteiro Rocha
- * @createdDate       : 22/12/2026
+ * @createdDate       : 2026-12-22
  * @lastModifiedBy    : Leandro Augusto M. Rocha
- * @lastModifiedDate  : 22/12/2026
+ * @lastModifiedDate  : 2026-12-22
  *
  * @group             : Account Management
  * @version           : 1.0
  *
- * @see               : AccountTriggerHandler
- *
  * @changeHistory     :
  * ------------------------------------------------------------------
- * Versão | Data       | Autor          | Descrição
+ * Versão | Data       | Autor                      | Descrição
  * ------------------------------------------------------------------
- * 1.0    | 22/12/2026 | Nome Dev       | Criação inicial da classe
+ * 1.0    | 2026-12-22 | Leandro Augusto M. Rocha  | Criação inicial da classe
  * ------------------------------------------------------------------
  */
 
