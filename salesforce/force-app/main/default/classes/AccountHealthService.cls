@@ -1,4 +1,27 @@
 /**
+ * @description       : Classe responsável por gerenciar as regras
+ *                      de negócio relacionadas às contas.
+ *
+ * @author            : Leandro Augusto M. Rocha
+ * @company           : Leandro Augusto Monteiro Rocha
+ * @createdDate       : 22/12/2026
+ * @lastModifiedBy    : Leandro Augusto M. Rocha
+ * @lastModifiedDate  : 22/12/2026
+ *
+ * @group             : Account Management
+ * @version           : 1.0
+ *
+ * @see               : AccountTriggerHandler
+ *
+ * @changeHistory     :
+ * ------------------------------------------------------------------
+ * Versão | Data       | Autor          | Descrição
+ * ------------------------------------------------------------------
+ * 1.0    | 22/12/2026 | Nome Dev       | Criação inicial da classe
+ * ------------------------------------------------------------------
+ */
+
+/**
 * Regra de Negócio: calcula a saúde de uma conta.
 * Lição: a lógica fica em uma classe de serviço, não no componente nem no controller. 
 */
