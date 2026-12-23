@@ -1,5 +1,13 @@
 # Segredos: nunca enviar ao GitHub
 .env
 
-#Dependências Instaladas
+# Dependências Instaladas
 node_modules/
+
+# Build artifacts (minified/compiled)
+react-app/dist/
+*.min.js
+*.min.css
+
+# SF org metadata cache
+.sf/
