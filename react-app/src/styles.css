@@ -1,0 +1,66 @@
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: #f3f5f9;
+    color: #1b1f2a;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
+}
+
+.list {
+    background: #fff;
+    padding: 1rem;
+    border-right: 1px solid #e2e6ee;
+}
+
+.item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: .6rem;
+    margin-bottom: .3rem;
+    border: 1px solid transparent;
+    background: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.item.active,
+.item:hover {
+    border-color: #0b5cad;
+    background: #eaf2fb;
+}
+
+.card {
+    padding: 2rem;
+}
+
+button {
+    padding: .5rem 1rem;
+    border-radius: 6px;
+    border: none;
+    background: #0b5cad;
+    color: #fff;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.summary {
+    margin-top: 1rem;
+    background: #fff;
+    padding: 1rem;
+    border-left: 4px solid #0b5cad;
+    border-radius: 4px;
+}
+
+.error {
+    color: #b00020;
+}
