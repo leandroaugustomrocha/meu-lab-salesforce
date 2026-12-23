@@ -61,16 +61,14 @@ public with sharing class AiSummaryService(){
     }
 
     @TestVisible
-    private static String extractText(String json){
+    private static String extractText(String responseBody){
         /** Lê content[0].text da resposta JSON da messages API. */
-        Object parsed = JSON.deserializeUntyped(json);
-        Map<String, Object> parsedMap = (Map<String, Object>) parsed;
-        List<Object> blocks = (List<Object>) parsedMap.get('content');
-        if(blocks == null || blocks.isEmpty()){
+        Map<String, Object> response = (Map<String, Object>) JSON.deserializeUntyped(responseBody);
+        List<Object> content = (List<Object>) response.get('content');
+        if(content == null || content.isEmpty()){
             throw new CalloutException('Resposta da IA veio vazia.');
         }
-        Map<String, Object> first = (Map<String, Object>) blocks[0];
-        return (String) first.get('text');
->>>>>>> b2ff21f (Fix: Corrige indentação e isEmpty() em AiSummaryService)
+        Map<String, Object> firstBlock = (Map<String, Object>) content[0];
+        return (String) firstBlock.get('text');
     }
 }
