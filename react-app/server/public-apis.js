@@ -27,7 +27,7 @@ export function normalizeCnpj(value) {
         return null;
     }
 
-    let cnpj = value
+    const cnpj = value
         .trim()
         .toUpperCase()
         .replace(/[.\-/\s]/g, '');
