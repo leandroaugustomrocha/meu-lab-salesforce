@@ -63,8 +63,9 @@ public with sharing class AiSummaryService(){
     @TestVisible
     private static String extractText(String json){
         /** Lê content[0].text da resposta JSON da messages API. */
-        Map<String, Object> parsed = (Map<String, Object>) JSON.deserializeUntyped(json);
-        List<Object> blocks = (List<Object>) parsed.get('content');
+        Object parsed = JSON.deserializeUntyped(json);
+        Map<String, Object> parsedMap = (Map<String, Object>) parsed;
+        List<Object> blocks = (List<Object>) parsedMap.get('content');
         if(blocks == null || blocks.isEmpty()){
             throw new CalloutException('Resposta da IA veio vazia.');
         }
