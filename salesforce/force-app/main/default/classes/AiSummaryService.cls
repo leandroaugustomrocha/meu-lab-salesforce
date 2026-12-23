@@ -60,15 +60,15 @@ public with sharing class AiSummaryService {
             return extractText(res.getBody());
     }
 
-    /** Lê content[0].text da resposta JSON da messages API. */
-            @TestVisible
-            private static String extractText(String json){
-                Map<String, Object> parsed = (Map<String, Object>) JSON.deserializeUntyped(json);
-                List<Object> blocks = (List<Object>) parsed.get('content');
-                if(blocks == null || blocks.IsEmpty()){
-                    throw new CalloutException('Resposta da IA veio vazia.');
-                }
-                Map<String, Object> first = (Map<String, Object>) blocks[0];
-                return (String) first.get('text');
+    @TestVisible
+    private static String extractText(String json){
+        /** Lê content[0].text da resposta JSON da messages API. */
+        Map<String, Object> parsed = (Map<String, Object>) JSON.deserializeUntyped(json);
+        List<Object> blocks = (List<Object>) parsed.get('content');
+        if(blocks == null || blocks.isEmpty()){
+            throw new CalloutException('Resposta da IA veio vazia.');
+        }
+        Map<String, Object> first = (Map<String, Object>) blocks[0];
+        return (String) first.get('text');
     }
 }
