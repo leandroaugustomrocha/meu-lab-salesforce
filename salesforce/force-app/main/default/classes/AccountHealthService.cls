@@ -35,7 +35,7 @@ public with sharing class AccountHealthService {
         @AuraEnabled public String status;
     }
 
-    public static HealthResult calculate(Id AccountId) {
+    public static HealthResult calculate(Id accountId) {
         if (accountId == null) {
             throw new IllegalArgumentException('AccountId é obrigatório');
         }
@@ -47,7 +47,8 @@ public with sharing class AccountHealthService {
         }
 
         //Count() retorna um Integer direto, sem loop: eficiente e seguro contra limites.
-        Integer openOpps ={SELECT COUNT() FROM Case WHERE AccountId =: accountId AND IsClosed = false WITH USER_MODE];
+        Integer openOpps = [SELECT COUNT() FROM Opportunity WHERE AccountId = :accountId AND IsClosed = false WITH USER_MODE];
+        Integer openCases = [SELECT COUNT() FROM Case WHERE AccountId = :accountId AND IsClosed = false WITH USER_MODE];
 
             HealthResult result = new HealthResult();
             result.accountId = accountId;

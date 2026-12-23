@@ -29,7 +29,7 @@
             HttpResponse res = new HttpResponse();
             res.setStatusCode(200);
             res.setHeader('Content-Type', 'application/json');
-            res.setBody('{"content":[{"type":"text","text":"Conta Saudável. "}]}');
+            res.setBody('{"content":[{"type":"text","text":"Conta saudável."}]}');
             return res;
         }
     }
@@ -38,7 +38,7 @@
         public HttpResponse respond(HttpRequest req){
             HttpResponse res = new HttpResponse();
             res.setStatusCode(500);
-            res.setBody('{"error", "boom"}');
+            res.setBody('{"error":"boom"}');
             return res;
         }
     }
@@ -59,7 +59,7 @@
         Test.startTest();
         String result = AiSummaryService.summarize(sampleHealth());
         Test.stopTest();
-        System.assertEquals('Conta Saudável', result);
+        System.assertEquals('Conta saudável.', result);
     }
 
     @isTest

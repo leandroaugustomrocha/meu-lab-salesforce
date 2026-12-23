@@ -31,7 +31,7 @@ public with sharing class AccountHealthController{
         try{
             return AccountHealthService.calculate(accountId);
         } catch (Exception e){
-            throw new AuraHandleException(e.getMessage());
+            throw new AuraHandledException(e.getMessage());
         }
     }
 
@@ -39,9 +39,10 @@ public with sharing class AccountHealthController{
     @AuraEnabled
     public static String getAiSummary(Id accountId){
         try{
-            return AccountHealthService.HealthResult health = AccountHealthService.calculate(accountId);
+            AccountHealthService.HealthResult health = AccountHealthService.calculate(accountId);
+            return AiSummaryService.summarize(health);
         } catch (Exception e){
-            throw new AuraHandleException(e.getMessage());
+            throw new AuraHandledException(e.getMessage());
         }
     }
 }
