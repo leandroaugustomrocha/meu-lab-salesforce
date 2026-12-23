@@ -20,67 +20,47 @@ export function normalizeCep(value){
     return digits.length === 8 ? digits : null;
 }
 
-// CNPJ Alfanumérico
+// CNPJ Alfanumérico — devolve null se inválido, senão string com 14 dígitos.
 
-export function validarCnpjAlfanumerico(cnpj) {
-    if (typeof cnpj !== 'string') {
-        return false;
+export function normalizeCnpj(value) {
+    if (typeof value !== 'string') {
+        return null;
     }
 
-    // Normaliza o CNPJ
-    cnpj = cnpj
+    let cnpj = value
         .trim()
         .toUpperCase()
         .replace(/[.\-/\s]/g, '');
 
-    // Verifica o formato
+    // Verifica o formato: 12 letras/dígitos + 2 dígitos
     if (!/^[A-Z0-9]{12}[0-9]{2}$/.test(cnpj)) {
-        return false;
+        return null;
     }
 
     // Rejeita sequências numéricas repetidas
     if (/^(\d)\1{13}$/.test(cnpj)) {
-        return false;
+        return null;
     }
 
-    const pesosPrimeiroDV = [
-        5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2
-    ];
-
-    const pesosSegundoDV = [
-        6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2
-    ];
+    const pesosPrimeiroDV = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+    const pesosSegundoDV = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
 
     function calcularDigito(base, pesos) {
         let soma = 0;
-
         for (let i = 0; i < pesos.length; i++) {
             const valor = base.charCodeAt(i) - 48;
             soma += valor * pesos[i];
         }
-
         const resto = soma % 11;
-
         return resto < 2 ? 0 : 11 - resto;
     }
 
     const base = cnpj.substring(0, 12);
+    const primeiroDV = calcularDigito(base, pesosPrimeiroDV);
+    const segundoDV = calcularDigito(base + primeiroDV, pesosSegundoDV);
 
-    // Calcula primeiro dígito
-    const primeiroDV = calcularDigito(
-        base,
-        pesosPrimeiroDV
-    );
-
-    // Calcula segundo dígito
-    const segundoDV = calcularDigito(
-        base + primeiroDV,
-        pesosSegundoDV
-    );
-
-    // Compara os dígitos calculados com os informados
-    return cnpj.substring(12) ===
-        `${primeiroDV}${segundoDV}`;
+    // Verifica se os dígitos calculados coincidem
+    return cnpj.substring(12) === `${primeiroDV}${segundoDV}` ? cnpj : null;
 }
 
 // Código IBGE de UF vai de 11 (Rondônia) a 53 (Distrito Federal).
@@ -116,7 +96,7 @@ export async function lookupCep(cep){
     };
 }
 
-export async function loockupCnpj(cnpj){
+export async function lookupCnpj(cnpj){
     const data = await getJson(`${BRASIL_API}/cnpj/v1/${cnpj}`);
     if(!data) return null;
     return{
