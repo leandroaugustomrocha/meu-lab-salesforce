@@ -1,18 +1,19 @@
 // Servidor Node: ponte entre o React, o Salesforce (REST) e a IA da Anthropic.
-//Lição: a chave da IA e o token do Salesforce ficam AQUI, nunca no navegador.
+// Lição: a chave da IA e o token do Salesforce ficam AQUI, nunca no navegador.
 
 import http from 'node:http';
 import Anthropic from '@anthropic-ai/sdk';
+import { normalizeCep, normalizeCnpj, normalizeUf, lookupCep, lookupCnpj, listMunicipalities } from './public-apis.js';
 
 const PORT = process.env.PORT || 3001;
-const SF_URL = process.env.SF_INSTANCE_URL; //exemplo: https://minha-org.my.salesforce.com
+const SF_URL = process.env.SF_INSTANCE_URL; // exemplo: https://minha-org.my.salesforce.com
 const SF_TOKEN = process.env.SF_ACCESS_TOKEN;
 const MODEL = process.env.ANTHROPIC_MODEL || 'claude-haiku-5-5';
 
-const anthropic = new Anthropic(); //lê ANTHROPIC_API_KEY do ambiente
+const anthropic = new Anthropic(); // lê ANTHROPIC_API_KEY do ambiente
 const ID_RE = /^[a-zA-Z0-9]{15,18}$/; // validação de entrada: impede SOQL injection
 
-//Modo demo: roda sem o Salesforce, com dados fictícios
+// Modo demo: roda sem o Salesforce, com dados fictícios
 const DEMO = {
     accounts: [
         { Id: '001000000000001AAA', Name: 'Acme (demo)', openOpps: 2, openCases: 3 },
@@ -20,7 +21,7 @@ const DEMO = {
     ],
 };
 
-//Mesma regra da Apex AccountHealthService.calculateScore: mantenha as duas iguais.
+// Mesma regra da Apex AccountHealthService.calculateScore: mantenha as duas iguais.
 export function calculateScore(openOpps, openCases) {
     let score = 100 - openCases * 15;
     if (openOpps === 0) score -= 20;
@@ -99,6 +100,28 @@ const server = http.createServer(async (req, res) => {
                 });
             }
         }
+        // APIs públicas gratuitas (BrasilAPI e IBGE). Só GET, sem chave.
+        if (parts[0] === 'api' && parts[1] === 'public') {
+            if (req.method !== 'GET') return send(res, 405, { error: 'Use GET.' });
+            if (parts[2] === 'cep') {
+                const cep = normalizeCep(parts[3]);
+                if (!cep) return send(res, 400, { error: 'CEP deve ter 8 dígitos.' });
+                const data = await lookupCep(cep);
+                return data ? send(res, 200, data) : send(res, 404, { error: 'CEP não encontrado.' });
+            }
+            if (parts[2] === 'cnpj') {
+                const cnpj = normalizeCnpj(parts[3]);
+                if (!cnpj) return send(res, 400, { error: 'CNPJ deve ter 14 dígitos.' });
+                const data = await lookupCnpj(cnpj);
+                return data ? send(res, 200, data) : send(res, 404, { error: 'CNPJ não encontrado' });
+            }
+            if (parts[2] === 'municipios') {
+                const uf = normalizeUf(parts[3]);
+                if (!uf) return send(res, 400, { error: 'Código de UF do IBGE inválido (11 a 53)' });
+                const data = await listMunicipalities(uf);
+                return data ? send(res, 200, data) : send(res, 404, { error: 'UF não encontrada' });
+            }
+        }
         send(res, 404, { error: 'Rota não encontrada' });
     } catch (err) {
         console.error(err);
@@ -106,7 +129,7 @@ const server = http.createServer(async (req, res) => {
     }
 });
 
-// Só sobe o servidor quando executado diretamente (permite importar as funções nos testes).
+// Levanta o servidor só quando executado diretamente (permite importar funções nos testes).
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replace(/\\/g, '/'))) {
     server.listen(PORT, () => console.log(`API em http://localhost:${PORT} (modo ${SF_TOKEN ? 'Salesforce ' : 'demo'})`));
 }

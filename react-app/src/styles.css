@@ -64,3 +64,23 @@ button:disabled {
 .error {
     color: #b00020;
 }
+
+.hint {
+    color: #5a6275;
+    font-size: .9rem;
+}
+
+.block {
+    background: #fff;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.block input,
+.block select {
+    padding: .45rem;
+    margin-right: .5rem;
+    border: 1px solid #c9d1de;
+    border-radius: 6px;
+}
