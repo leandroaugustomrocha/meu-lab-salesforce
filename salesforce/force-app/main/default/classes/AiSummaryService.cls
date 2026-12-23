@@ -23,7 +23,7 @@
 // Lição: Apex não tem SDK da Anthropic, então usamos HTTP Request (REST puro).
 // Segurança: a chave NÃO fica no código. A URL 'callout:Anthropic' usa um Named Credential / External Credential configurado no Setup
 
-public with sharing class AiSummaryService(){
+public with sharing class AiSummaryService {
     private static final String ENDPOINT = 'callout:Anthropic/v1/messages';
     private static final String MODEL = 'claude-haiku-5-5';
     private static final String API_VERSION = '2026-10-21';
@@ -34,14 +34,14 @@ public with sharing class AiSummaryService(){
             + 'Oportunidades abertas: ' + health.openOpportunities + '. '
             + 'Casos abertos: ' + health.openCases + '. Sugira uma ação objetiva.';
             
-            Map<String, Object> message = new Map<String, Oject>{
+            Map<String, Object> message = new Map<String, Object>{
                 'role' => 'user',
                 'content' => prompt
             };
             Map<String, Object> body = new Map<String, Object>{
                 'model' => MODEL,
-                'max-tokens' => 300,
-                'messages' => new List<Object>{nessage}                
+                'max_tokens' => 300,
+                'messages' => new List<Object>{ message }
             };
 
             HttpRequest req = new HttpRequest();
@@ -49,7 +49,7 @@ public with sharing class AiSummaryService(){
             req.setMethod('POST');
             req.setHeader('Content-Type', 'application/json');
             req.setHeader('anthropic-version', API_VERSION);
-            req.setTimeout(20000) //20 segundos, limite máximo do Salesforce.
+            req.setTimeout(20000); //20 segundos, limite máximo do Salesforce.
             req.setBody(JSON.serialize(body));
 
             HttpResponse res = new Http().send(req);
@@ -58,17 +58,17 @@ public with sharing class AiSummaryService(){
                 throw new CalloutException('Falha na IA (HTTP ' + res.getStatusCode() + ')');
             }
             return extractText(res.getBody());
+    }
 
-            /** Lê content[0].text da resposta JSON da messages API. */
+    /** Lê content[0].text da resposta JSON da messages API. */
             @TestVisible
             private static String extractText(String json){
                 Map<String, Object> parsed = (Map<String, Object>) JSON.deserializeUntyped(json);
-                List<Object> blocks = (List<Object>) parsed get('content');
+                List<Object> blocks = (List<Object>) parsed.get('content');
                 if(blocks == null || blocks.IsEmpty()){
                     throw new CalloutException('Resposta da IA veio vazia.');
                 }
                 Map<String, Object> first = (Map<String, Object>) blocks[0];
                 return (String) first.get('text');
-            }
     }
 }
