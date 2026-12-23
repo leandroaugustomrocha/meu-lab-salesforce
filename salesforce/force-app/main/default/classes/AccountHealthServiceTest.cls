@@ -29,7 +29,7 @@ private class AccountHealthServiceTest {
     @isTest
     static void scoreIsFullWhenNoProblems(){
         //Com Oportunidade aberta e nenhum caso aberto, a conta está saudável.
-        Syste.assertEquals(100, AccountHealthService.calculateScore(1, 0));
+        System.assertEquals(100, AccountHealthService.calculateScore(1, 0));
     }
 
     @isTest
@@ -68,9 +68,9 @@ private class AccountHealthServiceTest {
         Test.stopTest();
 
         System.assertEquals('Conta Teste', r.accountName);
-        System.assertEquals('1', r.openOpportunities);
-        System.assertEquals('1', r.openCases);
-        System.assertEquals('85', r.score);
+        System.assertEquals(1, r.openOpportunities);
+        System.assertEquals(1, r.openCases);
+        System.assertEquals(85, r.score);
 
     } 
     
